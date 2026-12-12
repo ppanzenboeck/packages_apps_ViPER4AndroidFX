@@ -1,43 +1,23 @@
+// AOSP build integration for the ViPER4Android-X control app (likeslike
+// ViPER4Android 2.1.2), installed in place of the old ToGoFire AudioFX
+// replacement. The DSP itself is built from source in
+// device/xiaomi/sm8450-common/viper4android (vendor soundfx libv4a_re.so);
+// this APK drives it over the viper.control binder service and instantiates
+// the v4a_standard_re effect through the AudioFlinger effect APIs.
+//
+// Installed as a priv-app so android.permission.MODIFY_AUDIO_ROUTING is
+// granted through permissions/privapp-permissions-viper4android.xml; no
+// platform signing is required (presigned with the upstream key).
 android_app_import {
     name: "ViPER4AndroidFX",
-    owner: "ViperFX",
-    apk: "system-ext/app/ViPER4AndroidFX/ViPER4AndroidFX.apk",
-    preprocessed: true,
+    owner: "ViPER4Android-X",
+    apk: "apk/ViPER4Android.apk",
+    system_ext_specific: true,
+    privileged: true,
     presigned: true,
+    preprocessed: true,
+    overrides: ["AudioFX", "MusicFX"],
     dex_preopt: {
         enabled: false,
     },
-    overrides: ["AudioFX", "MusicFX"],
-    system_ext_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libv4a_re",
-    installable: true,
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: ["vendor/lib/soundfx/libv4a_re.so"],
-            shared_libs: [
-                "liblog",
-                "libm",
-                "libdl",
-                "libc",
-            ],
-        },
-        android_arm64: {
-            srcs: ["vendor/lib64/soundfx/libv4a_re.so"],
-            shared_libs: [
-                "liblog",
-                "libm",
-                "libdl",
-                "libc",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    vendor: true,
-    relative_install_path: "soundfx",
 }
